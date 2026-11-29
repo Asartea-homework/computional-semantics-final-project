@@ -85,22 +85,17 @@ def run_vampire(problem: str, timeout: int = 5):
 def vampire(background_info: str, new_info: str):
     consistency_result = check_consistent(background_info, new_info)
     if consistency_result["status"] == "timeout":
-        raise TimeoutError("Vampire timed out while checking consistency.")
+        return "timeout"
     elif consistency_result["status"] == "error":
-        raise RuntimeError(
-            f"Vampire encountered an error: {consistency_result['output']}"
-        )
-
+        return "error"
     if consistency_result["output"] == "contradictory":
         return "contradictory"
 
     entailment_result = check_entails(background_info, new_info)
     if entailment_result["status"] == "timeout":
-        raise TimeoutError("Vampire timed out while checking entailment.")
+        return "timeout"
     elif entailment_result["status"] == "error":
-        raise RuntimeError(
-            f"Vampire encountered an error: {entailment_result['output']}"
-        )
+        return "error"
     elif entailment_result["output"] == "entails":
         return "entails"
     elif entailment_result["output"] == "consistent":
