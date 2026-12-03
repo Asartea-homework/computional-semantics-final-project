@@ -1,5 +1,6 @@
 from prover.vampire import vampire
 from parsing.dependancy_parser import parse_sentence, show_tree
+from parsing.amr_parser import sentence_to_amr
 
 
 def test_vampire():
@@ -21,12 +22,17 @@ def main():
         if sentence == "quit":
             break
 
-        meaning = parse_sentence(sentence)
+        print("Dependency tree:\n")
         show_tree(sentence)
+
+        print("\nAmr:\n")
+        meaning = sentence_to_amr(sentence)
         
         if meaning is None:
             print("I don't understand")
             continue
+
+        print(meaning)
 
         # show the internal representations
         print("Meaning:", meaning)
